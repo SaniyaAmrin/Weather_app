@@ -1,0 +1,38 @@
+package com.example.demo.weather.controller;
+
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
+
+@RestController
+@RequestMapping("/api")
+@CrossOrigin(origins = "http://localhost:3000")
+public class WeatherController {
+
+    @Value("${openweather.api.key}")
+    private String apiKey;
+
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    @GetMapping("/weather")
+    public Object getWeatherByCity(@RequestParam String city) {
+        String url = "https://api.openweathermap.org/data/2.5/weather?q="
+                     + city + "&appid=" + apiKey + "&units=metric";
+        return restTemplate.getForObject(url, Object.class);
+    }
+
+    @GetMapping("/weather/coords")
+    public Object getWeatherByCoords(@RequestParam double lat, @RequestParam double lon) {
+        String url = "https://api.openweathermap.org/data/2.5/weather?lat="
+                     + lat + "&lon=" + lon + "&appid=" + apiKey + "&units=metric";
+        return restTemplate.getForObject(url, Object.class);
+    }
+
+    @GetMapping("/forecast")
+    public Object getForecast(@RequestParam double lat, @RequestParam double lon) {
+        String url = "https://api.openweathermap.org/data/2.5/forecast?lat="
+                     + lat + "&lon=" + lon + "&appid=" + apiKey + "&units=metric";
+        return restTemplate.getForObject(url, Object.class);
+    }
+}

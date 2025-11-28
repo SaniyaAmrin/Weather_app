@@ -1,0 +1,16 @@
+# Application name and port
+spring.application.name=weather-backend
+server.port=5000
+
+# OpenWeather API key
+openweather.api.key=bcc63c23ad1841fd10934e030a0161e6
+
+# MySQL datasource configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/weatherdb?useSSL=false&serverTimezone=UTC
+spring.datasource.username=amrin
+spring.datasource.password=AMRINs@23*
+
+# JPA / Hibernate settings
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
